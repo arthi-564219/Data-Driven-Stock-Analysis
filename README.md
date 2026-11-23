@@ -422,7 +422,7 @@ Open the local URL shown in the terminal. It is usually:
 
 ## 👤 Author
 
-**Kavin K**
+**Aarthi R**
 
 B.Sc. Computer Science
 
