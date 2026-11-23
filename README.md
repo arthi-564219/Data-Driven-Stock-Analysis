@@ -159,28 +159,28 @@ Interactive Power BI reports for NIFTY 50 stock market performance, returns, vol
 
 ```text
 Raw YAML Data
-      |
-      v
+     |
+     v
 Data Extraction
-      |
-      v
+     |
+     v
 Data Cleaning and Transformation
-      |
-      v
+     |
+     v
 CSV Datasets for 50 Stocks
-      |
-      v
+     |
+     v
 MySQL Database
-      |
-      v
+     |
+     v
 Stock Market Analysis
-      |
-      +--------------------------+
-      |                          |
-      v                          v
+     |
+     +--------------------------+
+     |                          |
+     v                          v
 Streamlit Dashboard         Power BI Dashboard
-      |                          |
-      v                          v
+     |                          |
+     v                          v
 Interactive Analysis        Business Intelligence
 ```
 
@@ -239,15 +239,20 @@ MySQL must be installed and configured for database-connected features of the ap
 ## 📁 Project Structure
 
 ```text
-Data-Driven-Stock-Analysis/
+Data_Driven_Stock_Analysis/
 │
 ├── app.py
 ├── query
 ├── requirements.txt
 ├── README.md
+├── .gitignore
+│
+├── Data_Driven_Stock_Analysis_Dashboard.pbix
 │
 ├── data/
 │   └── csv_files/
+│       ├── nifty_50/
+│       └── monthly_charts/
 │
 ├── powerbi_dashboard/
 │   ├── 01_Stock_Market_Overview.png
@@ -278,6 +283,7 @@ Data-Driven-Stock-Analysis/
 │   ├── 02_store_to_sql.py
 │   ├── 03_calculate_returns.py
 │   ├── 03_market_analytics.py
+│   ├── 03_market_analytics_backup.py
 │   ├── 04_moving_average.py
 │   ├── 05_volatility.py
 │   ├── 06_stock_summary.py
@@ -294,10 +300,25 @@ Data-Driven-Stock-Analysis/
 │   ├── 16_monthly_gainers_losers_visualization.py
 │   ├── 16_split_by_symbol.py
 │   ├── 17_volatility_standard.py
-│   └── 18_stock_return.py
+│   ├── 18_stock_return.py
+│   ├── check_order.py
+│   └── __pycache__/ (excluded from Git)
 │
 └── yaml_files/
-    └── Monthly stock data
+    ├── 2023-10/
+    ├── 2023-11/
+    ├── 2023-12/
+    ├── 2024-01/
+    ├── 2024-02/
+    ├── 2024-03/
+    ├── 2024-04/
+    ├── 2024-05/
+    ├── 2024-06/
+    ├── 2024-07/
+    ├── 2024-08/
+    ├── 2024-09/
+    ├── 2024-10/
+    └── 2024-11/
 ```
 
 *Note: The structure summarizes the project files and folders.*
@@ -401,7 +422,7 @@ Open the local URL shown in the terminal. It is usually:
 
 ## 👤 Author
 
-**Aarthi R**
+**Kavin K**
 
 B.Sc. Computer Science
 
