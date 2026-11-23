@@ -15,13 +15,15 @@ st.set_page_config(
 # =========================================================
 # MYSQL CONNECTION
 # =========================================================
+
+
 @st.cache_resource
 def init_connection():
 
     connection_url = URL.create(
         "mysql+pymysql",
         username="root",
-        password="Arthi@12465_mysql",   
+        password="Arthi@12465_mysql",
         host="localhost",
         port=3306,
         database="stock_analysis"
