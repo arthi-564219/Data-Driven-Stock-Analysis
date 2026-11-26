@@ -13,7 +13,9 @@
 
 Data-Driven Stock Analysis is a data analytics project that analyzes historical NIFTY 50 stock market data from November 2023 to November 2024.
 
-The project uses Python, Pandas, NumPy, MySQL, Streamlit, and Power BI to extract, clean, process, analyze, and visualize stock market data.
+The project uses Python, Pandas, NumPy, MySQL, Streamlit, and Power BI to extract, clean, transform, analyze, and visualize stock market data.
+
+It provides interactive dashboards and analytical reports to explore stock performance, market trends, volatility, sector-wise returns, and stock correlations.
 
 ### Key Features
 
@@ -22,9 +24,10 @@ The project uses Python, Pandas, NumPy, MySQL, Streamlit, and Power BI to extrac
 - Stock volatility analysis
 - Cumulative returns analysis
 - Sector-wise performance
-- Stock correlation heatmap
+- Stock correlation matrix and heatmap
 - Monthly top 5 gainers and losers
-- Interactive Streamlit and Power BI dashboards
+- Interactive Streamlit dashboard
+- Power BI dashboard with five report pages
 
 ---
 
@@ -32,7 +35,7 @@ The project uses Python, Pandas, NumPy, MySQL, Streamlit, and Power BI to extrac
 
 ### 1. Streamlit Dashboard
 
-An interactive dashboard built using Python, Pandas, MySQL, and Streamlit.
+An interactive dashboard developed using Python, Pandas, MySQL, and Streamlit.
 
 #### 🏠 Market Overview
 
@@ -74,11 +77,11 @@ An interactive dashboard built using Python, Pandas, MySQL, and Streamlit.
 
 ---
 
-## 2. Power BI Dashboard
+### 2. Power BI Dashboard
 
-Interactive Power BI reports for NIFTY 50 stock market performance, returns, volatility, sector analysis, and stock correlations.
+An interactive Power BI report containing five pages for NIFTY 50 stock market analysis.
 
-### 📊 Dashboard Previews
+#### 📊 Dashboard Previews
 
 **1. Stock Market Overview**
 
@@ -104,17 +107,18 @@ Interactive Power BI reports for NIFTY 50 stock market performance, returns, vol
 
 ## 🎯 Project Objectives
 
-- Extract stock market data from YAML files.
-- Clean and transform the extracted data.
-- Convert YAML data into structured CSV files.
+- Extract historical stock market data from YAML files.
+- Clean and transform raw stock market data.
+- Convert YAML data into structured CSV datasets.
 - Organize data for 50 NIFTY 50 stocks.
-- Store processed data in a MySQL database.
-- Calculate stock returns and market summary statistics.
+- Store processed analytical data in MySQL.
+- Calculate stock returns and market statistics.
 - Identify top-performing and underperforming stocks.
-- Analyze volatility, cumulative returns, and sector performance.
-- Calculate stock correlations.
-- Identify monthly gainers and losers.
-- Build interactive dashboards using Streamlit and Power BI.
+- Analyze stock volatility and cumulative returns.
+- Compare average yearly returns across sectors.
+- Calculate correlations between stock movements.
+- Identify monthly top 5 gainers and losers.
+- Develop interactive dashboards using Streamlit and Power BI.
 
 ---
 
@@ -122,10 +126,9 @@ Interactive Power BI reports for NIFTY 50 stock market performance, returns, vol
 
 | Category | Technologies |
 |---|---|
-| Programming | Python |
+| Programming Language | Python |
 | Data Analysis | Pandas, NumPy |
-| Visualization | Matplotlib, Seaborn |
-| Machine Learning Library | Scikit-learn |
+| Data Visualization | Matplotlib, Seaborn |
 | Data Extraction | PyYAML |
 | Database | MySQL |
 | Database Connectivity | SQLAlchemy, PyMySQL |
@@ -140,7 +143,7 @@ Interactive Power BI reports for NIFTY 50 stock market performance, returns, vol
 - **Market:** NIFTY 50
 - **Number of stocks:** 50
 - **Analysis period:** November 2023 – November 2024
-- **Source:** [Project Dataset Folder](https://drive.google.com/drive/folders/1JH7DBYk1uSvkYCxoMA11EI5KM8uXJAI6?usp=sharing)
+- **Data source:** [Project Dataset Folder](https://drive.google.com/drive/folders/1JH7DBYk1uSvkYCxoMA11EI5KM8uXJAI6?usp=sharing)
 
 ### Data Fields
 
@@ -159,28 +162,28 @@ Interactive Power BI reports for NIFTY 50 stock market performance, returns, vol
 
 ```text
 Raw YAML Data
-     |
-     v
+      |
+      v
 Data Extraction
-     |
-     v
+      |
+      v
 Data Cleaning and Transformation
-     |
-     v
+      |
+      v
 CSV Datasets for 50 Stocks
-     |
-     v
+      |
+      v
 MySQL Database
-     |
-     v
+      |
+      v
 Stock Market Analysis
-     |
-     +--------------------------+
-     |                          |
-     v                          v
+      |
+      +--------------------------+
+      |                          |
+      v                          v
 Streamlit Dashboard         Power BI Dashboard
-     |                          |
-     v                          v
+      |                          |
+      v                          v
 Interactive Analysis        Business Intelligence
 ```
 
@@ -190,47 +193,61 @@ Interactive Analysis        Business Intelligence
 
 ### 1. Top 10 Gainers and Losers
 
-Ranks stocks by yearly return to identify the strongest and weakest performers.
+Identifies and ranks stocks based on their returns to highlight the best and weakest performers.
 
 ### 2. Market Summary
 
-Summarizes the market using the total number of stocks, green and red stock counts, average closing price, and trading volume.
+Provides an overview of market performance, including stock counts, green and red stocks, average closing price, and trading volume.
 
 ### 3. Stock Volatility
 
-Uses daily returns and standard deviation to measure fluctuations in stock performance.
+Measures stock price fluctuations using daily returns and standard deviation.
 
-Daily return:
+**Daily Return Formula:**
 
-`(Current Close - Previous Close) / Previous Close`
+```text
+(Current Close - Previous Close) / Previous Close
+```
 
 ### 4. Cumulative Returns
 
-Analyzes stock performance over time and identifies the top-performing stocks across the selected period.
+Analyzes stock performance over time and compares cumulative returns to identify top-performing stocks.
 
 ### 5. Sector-wise Performance
 
-Maps stocks to their respective sectors and compares average yearly returns across sectors.
+Groups stocks by sector and compares their average yearly returns using visualizations.
 
 ### 6. Stock Correlation
 
-Uses Pandas correlation calculations to examine relationships between stock price movements and presents the results in a heatmap.
+Uses Pandas correlation calculations to analyze relationships between stock price movements and displays the results through a correlation matrix and heatmap.
 
 ### 7. Monthly Gainers and Losers
 
-Identifies the top five gainers and top five losers for each month in the dataset.
+Groups stock data by month and identifies the top five gainers and top five losers for each month.
 
 ---
 
 ## 🗄️ Database
 
-The project uses MySQL to store and retrieve processed stock market data.
+The project uses MySQL to store processed stock market analysis results.
 
-| Component | Details |
+**Database:** `stock_analysis`
+
+### Database Tables
+
+| Table Name | Purpose |
 |---|---|
-| Database | `stock_analysis` |
-| Main table | `stocks` |
-| Connectivity | SQLAlchemy, PyMySQL |
+| `stock_volatility` | Stock volatility and related market data |
+| `top_5_cumulative_returns` | Cumulative return analysis |
+| `sector_performance` | Sector-wise performance |
+| `stock_correlation` | Stock correlation results |
+| `monthly_gainers_losers` | Monthly top gainers and losers |
+
+### Database Connectivity
+
+- MySQL
+- SQLAlchemy
+- PyMySQL
 
 MySQL must be installed and configured for database-connected features of the application to work.
 
@@ -242,7 +259,6 @@ MySQL must be installed and configured for database-connected features of the ap
 Data_Driven_Stock_Analysis/
 │
 ├── app.py
-├── query
 ├── requirements.txt
 ├── README.md
 ├── .gitignore
@@ -301,8 +317,7 @@ Data_Driven_Stock_Analysis/
 │   ├── 16_split_by_symbol.py
 │   ├── 17_volatility_standard.py
 │   ├── 18_stock_return.py
-│   ├── check_order.py
-│   └── __pycache__/ (excluded from Git)
+│   └── check_order.py
 │
 └── yaml_files/
     ├── 2023-10/
@@ -321,7 +336,7 @@ Data_Driven_Stock_Analysis/
     └── 2024-11/
 ```
 
-*Note: The structure summarizes the project files and folders.*
+*Note: This structure highlights the main project files and directories. Python cache files are excluded from Git using `.gitignore`.*
 
 ---
 
@@ -329,9 +344,9 @@ Data_Driven_Stock_Analysis/
 
 ### Prerequisites
 
-- Python installed
-- MySQL installed and configured
-- Git installed
+- Python
+- MySQL
+- Git
 
 ### Step 1: Clone the Repository
 
@@ -351,32 +366,39 @@ cd Data-Driven-Stock-Analysis
 python -m pip install -r requirements.txt
 ```
 
-### Step 4: Run the Streamlit Dashboard
+### Step 4: Configure MySQL
+
+Install and configure MySQL, then set the required database connection details locally before running the application.
+
+Do not upload database passwords or other secret credentials to GitHub.
+
+### Step 5: Run the Streamlit Dashboard
 
 ```bash
 python -m streamlit run app.py
 ```
 
-Open the local URL shown in the terminal. It is usually:
+Open the local URL displayed in the terminal. It is usually:
 
-`http://localhost:8501`
-
-**Note:** Configure the MySQL connection settings required by `app.py` before running database-dependent features.
+```text
+http://localhost:8501
+```
 
 ---
 
 ## 📦 Key Project Outputs
 
-- Stock-wise CSV datasets
-- Market summary
+- Processed stock market CSV datasets
+- Market summary and statistics
 - Top 10 gainers and losers
-- Stock volatility results
-- Cumulative returns
-- Sector performance
+- Stock volatility analysis
+- Cumulative returns analysis
+- Sector performance analysis
 - Stock correlation matrix and heatmap
 - Monthly gainers and losers
 - Streamlit dashboard
-- Power BI dashboard screenshots
+- Power BI dashboard
+- MySQL analytical tables
 
 ---
 
@@ -391,8 +413,8 @@ Open the local URL shown in the terminal. It is usually:
 - Data visualization
 - SQL and MySQL database management
 - Dashboard development
-- Streamlit
-- Power BI
+- Streamlit application development
+- Power BI reporting
 - Git and GitHub
 
 ---
@@ -413,10 +435,10 @@ Open the local URL shown in the terminal. It is usually:
 
 - Compare stock performance over a selected period.
 - Review market-level statistics.
-- Identify high-volatility stocks.
-- Compare sector performance.
-- Explore relationships between stock movements.
-- Review monthly gainers and losers.
+- Identify stocks with high volatility.
+- Compare sector-wise performance.
+- Explore relationships between stock price movements.
+- Review monthly stock gainers and losers.
 
 ---
 
@@ -432,4 +454,4 @@ B.Sc. Computer Science
 
 ## ⚠️ Disclaimer
 
-This project is developed for educational and data analytics purposes. Historical stock market analysis is not financial or investment advice.
+This project is developed for educational and data analytics purposes only. Historical stock market analysis is not financial or investment advice.
